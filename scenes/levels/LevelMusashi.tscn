@@ -1,0 +1,156 @@
+[gd_scene load_steps=10 format=3 uid="uid://level_musashi"]
+
+[ext_resource type="Script" path="res://scripts/managers/LevelMusashi.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/RoninSamurai.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/EnemyBase.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BossMusashi.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/utilities/CameraController.gd" id="8"]
+
+[node name="LevelMusashi" type="Node2D"]
+script = ExtResource("1")
+ronin_scene = ExtResource("5")
+archer_scene = ExtResource("6")
+boss_musashi_scene = ExtResource("7")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+script = ExtResource("8")
+mode = "story"
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+z_index = -10
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(640, 660)
+
+[node name="Ground/CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = RectangleShape2D( size=Vector2(1400, 32) )
+
+[node name="RockLeft" type="StaticBody2D" parent="."]
+position = Vector2(180, 560)
+
+[node name="RockLeft/CollisionShape2D" type="CollisionShape2D" parent="RockLeft"]
+shape = RectangleShape2D( size=Vector2(160, 28) )
+
+[node name="RockRight" type="StaticBody2D" parent="."]
+position = Vector2(1100, 560)
+
+[node name="RockRight/CollisionShape2D" type="CollisionShape2D" parent="RockRight"]
+shape = RectangleShape2D( size=Vector2(160, 28) )
+
+[node name="BridgePlatform" type="StaticBody2D" parent="."]
+position = Vector2(640, 490)
+
+[node name="BridgePlatform/CollisionShape2D" type="CollisionShape2D" parent="BridgePlatform"]
+shape = RectangleShape2D( size=Vector2(300, 24) )
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-20, 360)
+
+[node name="WallLeft/CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
+shape = RectangleShape2D( size=Vector2(40, 720) )
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1300, 360)
+
+[node name="WallRight/CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
+shape = RectangleShape2D( size=Vector2(40, 720) )
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(200, 580)
+
+[node name="EnemyContainer" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="SP1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(900, 580)
+
+[node name="SP2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1000, 580)
+
+[node name="SP3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(800, 580)
+
+[node name="SP4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1100, 475)
+
+[node name="SP5" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(180, 475)
+
+[node name="BossSpawn" type="Marker2D" parent="."]
+position = Vector2(1020, 580)
+
+[node name="HUD" parent="." instance=ExtResource("3")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4")]
+
+[node name="DialogueBox" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 12
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -160.0
+
+[node name="DialogueBG" type="ColorRect" parent="DialogueBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.78)
+
+[node name="DialogueLabel" type="Label" parent="DialogueBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 18.0
+offset_right = -30.0
+offset_bottom = -18.0
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+
+[node name="DecisionScreen" type="CanvasLayer" parent="."]
+layer = 15
+visible = false
+
+[node name="DecisionBG" type="ColorRect" parent="DecisionScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+
+[node name="DecisionTitle" type="Label" parent="DecisionScreen"]
+offset_left = 0.0
+offset_top = 220.0
+offset_right = 1280.0
+offset_bottom = 270.0
+text = "Musashi bows in defeat. What will you do?"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+
+[node name="DecisionButtons" type="HBoxContainer" parent="DecisionScreen"]
+offset_left = 390.0
+offset_top = 310.0
+offset_right = 890.0
+offset_bottom = 375.0
+theme_override_constants/separation = 30
+
+[node name="SpareButton" type="Button" parent="DecisionScreen/DecisionButtons"]
+custom_minimum_size = Vector2(230, 55)
+text = "✦ Recruit Him"
+
+[node name="KillButton" type="Button" parent="DecisionScreen/DecisionButtons"]
+custom_minimum_size = Vector2(230, 55)
+text = "✕ Move On"
+
+[connection signal="pressed" from="DecisionScreen/DecisionButtons/SpareButton" to="." method="_on_decision_spare_pressed"]
+[connection signal="pressed" from="DecisionScreen/DecisionButtons/KillButton" to="." method="_on_decision_kill_pressed"]

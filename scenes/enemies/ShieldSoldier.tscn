@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://shield_soldier"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/EnemyBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/ShieldSoldier.gd" id="2"]
+
+[node name="ShieldSoldier" instance=ExtResource("1")]
+script = ExtResource("2")
+max_health = 60
+move_speed = 65.0
+attack_damage = 14
+attack_cooldown_time = 1.4

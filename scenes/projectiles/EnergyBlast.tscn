@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://energy_blast_scene"]
+
+[ext_resource type="PackedScene" path="res://scenes/projectiles/Projectile.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/utilities/Projectile.gd" id="2"]
+
+[node name="EnergyBlast" instance=ExtResource("1")]
+script = ExtResource("2")
+speed = 620.0
+lifetime = 1.8
+damage = 35
+piercing = true

@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://fighter_musashi"]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/FighterBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/characters/FighterMusashi.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/utilities/PlaceholderSprite.gd" id="3"]
+
+[node name="FighterMusashi" instance=ExtResource("1")]
+script = ExtResource("2")
+character_name = "Musashi Miyamoto"
+max_health = 200
+move_speed = 250.0
+jump_force = -540.0
+light_damage = 16
+heavy_damage = 32
+special_damage = 60
+
+[node name="AnimatedSprite2D" parent="." script=ExtResource("3")]
+body_color = Color(0.85, 0.35, 0.1, 1)
+label_text = "Musashi"

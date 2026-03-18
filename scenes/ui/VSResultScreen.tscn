@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3 uid="uid://vs_result"]
+
+[ext_resource type="Script" path="res://scripts/ui/VSResultScreen.gd" id="1"]
+
+[node name="VSResultScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.0, 0.0, 0.0, 0.9)
+
+[node name="WinnerLabel" type="Label" parent="."]
+offset_left = 0.0
+offset_top = 180.0
+offset_right = 1280.0
+offset_bottom = 260.0
+text = "PLAYER 1 WINS THE MATCH!"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1.0, 0.85, 0.1, 1)
+theme_override_font_sizes/font_size = 42
+
+[node name="ScorePanel" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 310.0
+offset_right = 200.0
+offset_bottom = 360.0
+theme_override_constants/separation = 80
+
+[node name="P1Score" type="Label" parent="ScorePanel"]
+text = "P1 Wins: 0"
+theme_override_colors/font_color = Color(0.3, 0.7, 1, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="P2Score" type="Label" parent="ScorePanel"]
+text = "P2 Wins: 0"
+theme_override_colors/font_color = Color(1, 0.5, 0.3, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="ButtonRow" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -300.0
+offset_top = 430.0
+offset_right = 300.0
+offset_bottom = 490.0
+theme_override_constants/separation = 20
+
+[node name="RematchButton" type="Button" parent="ButtonRow"]
+custom_minimum_size = Vector2(180, 50)
+text = "Rematch"
+
+[node name="CharSelectButton" type="Button" parent="ButtonRow"]
+custom_minimum_size = Vector2(180, 50)
+text = "Char Select"
+
+[node name="MainMenuButton" type="Button" parent="ButtonRow"]
+custom_minimum_size = Vector2(180, 50)
+text = "Main Menu"
+
+[connection signal="pressed" from="ButtonRow/RematchButton" to="." method="_on_rematch"]
+[connection signal="pressed" from="ButtonRow/CharSelectButton" to="." method="_on_char_select"]
+[connection signal="pressed" from="ButtonRow/MainMenuButton" to="." method="_on_main_menu"]

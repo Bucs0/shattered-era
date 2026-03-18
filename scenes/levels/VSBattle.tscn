@@ -1,0 +1,220 @@
+[gd_scene load_steps=4 format=3 uid="uid://vs_battle"]
+
+[ext_resource type="Script" path="res://scripts/managers/VSBattle.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/utilities/CameraController.gd" id="3"]
+
+[node name="VSBattle" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+script = ExtResource("3")
+mode = "vs"
+
+; ── Background ────────────────────────────────────────────────────────────────
+[node name="BG" type="ColorRect" parent="."]
+z_index = -10
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.07, 0.05, 0.13, 1)
+
+[node name="BGFloorGrad" type="ColorRect" parent="."]
+z_index = -9
+offset_left = 0.0
+offset_top = 480.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.04, 0.03, 0.08, 1)
+
+[node name="GridLine1" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 0.0
+offset_top = 300.0
+offset_right = 1280.0
+offset_bottom = 301.0
+color = Color(0.2, 0.1, 0.35, 0.4)
+
+[node name="GridLine2" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 0.0
+offset_top = 450.0
+offset_right = 1280.0
+offset_bottom = 451.0
+color = Color(0.2, 0.1, 0.35, 0.4)
+
+[node name="GridLine3" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 0.0
+offset_top = 600.0
+offset_right = 1280.0
+offset_bottom = 601.0
+color = Color(0.2, 0.1, 0.35, 0.4)
+
+[node name="CenterLine" type="ColorRect" parent="."]
+z_index = -8
+offset_left = 639.0
+offset_top = 0.0
+offset_right = 641.0
+offset_bottom = 660.0
+color = Color(0.35, 0.15, 0.6, 0.2)
+
+; ── Ground + platforms ────────────────────────────────────────────────────────
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(640, 668)
+
+[node name="Ground/CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = RectangleShape2D( size=Vector2(1400, 32) )
+
+[node name="Ground/FloorRect" type="ColorRect" parent="Ground"]
+offset_left = -700.0
+offset_top = -16.0
+offset_right = 700.0
+offset_bottom = 16.0
+color = Color(0.22, 0.1, 0.4, 1)
+
+[node name="Ground/FloorTopLine" type="ColorRect" parent="Ground"]
+offset_left = -700.0
+offset_top = -18.0
+offset_right = 700.0
+offset_bottom = -15.0
+color = Color(0.6, 0.3, 1.0, 1)
+
+[node name="PlatformLeft" type="StaticBody2D" parent="."]
+position = Vector2(220, 520)
+
+[node name="PlatformLeft/CollisionShape2D" type="CollisionShape2D" parent="PlatformLeft"]
+shape = RectangleShape2D( size=Vector2(280, 20) )
+
+[node name="PlatformLeft/Rect" type="ColorRect" parent="PlatformLeft"]
+offset_left = -140.0
+offset_top = -10.0
+offset_right = 140.0
+offset_bottom = 10.0
+color = Color(0.22, 0.1, 0.4, 1)
+
+[node name="PlatformLeft/TopLine" type="ColorRect" parent="PlatformLeft"]
+offset_left = -140.0
+offset_top = -12.0
+offset_right = 140.0
+offset_bottom = -9.0
+color = Color(0.6, 0.3, 1.0, 1)
+
+[node name="PlatformRight" type="StaticBody2D" parent="."]
+position = Vector2(1060, 520)
+
+[node name="PlatformRight/CollisionShape2D" type="CollisionShape2D" parent="PlatformRight"]
+shape = RectangleShape2D( size=Vector2(280, 20) )
+
+[node name="PlatformRight/Rect" type="ColorRect" parent="PlatformRight"]
+offset_left = -140.0
+offset_top = -10.0
+offset_right = 140.0
+offset_bottom = 10.0
+color = Color(0.22, 0.1, 0.4, 1)
+
+[node name="PlatformRight/TopLine" type="ColorRect" parent="PlatformRight"]
+offset_left = -140.0
+offset_top = -12.0
+offset_right = 140.0
+offset_bottom = -9.0
+color = Color(0.6, 0.3, 1.0, 1)
+
+[node name="PlatformMid" type="StaticBody2D" parent="."]
+position = Vector2(640, 430)
+
+[node name="PlatformMid/CollisionShape2D" type="CollisionShape2D" parent="PlatformMid"]
+shape = RectangleShape2D( size=Vector2(220, 20) )
+
+[node name="PlatformMid/Rect" type="ColorRect" parent="PlatformMid"]
+offset_left = -110.0
+offset_top = -10.0
+offset_right = 110.0
+offset_bottom = 10.0
+color = Color(0.22, 0.1, 0.4, 1)
+
+[node name="PlatformMid/TopLine" type="ColorRect" parent="PlatformMid"]
+offset_left = -110.0
+offset_top = -12.0
+offset_right = 110.0
+offset_bottom = -9.0
+color = Color(0.6, 0.3, 1.0, 1)
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-20, 360)
+
+[node name="WallLeft/CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
+shape = RectangleShape2D( size=Vector2(40, 720) )
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1300, 360)
+
+[node name="WallRight/CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
+shape = RectangleShape2D( size=Vector2(40, 720) )
+
+; ── Fighter slots (P1–P4) ─────────────────────────────────────────────────────
+[node name="FighterP1" type="Node2D" parent="."]
+[node name="FighterP2" type="Node2D" parent="."]
+[node name="FighterP3" type="Node2D" parent="."]
+[node name="FighterP4" type="Node2D" parent="."]
+
+; ── HUD ───────────────────────────────────────────────────────────────────────
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="HUDBar" type="ColorRect" parent="HUD"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1280.0
+offset_bottom = 110.0
+color = Color(0.0, 0.0, 0.0, 0.6)
+
+[node name="HUDBottomLine" type="ColorRect" parent="HUD"]
+offset_left = 0.0
+offset_top = 110.0
+offset_right = 1280.0
+offset_bottom = 113.0
+color = Color(0.45, 0.15, 0.75, 0.8)
+
+; Timer (center)
+[node name="TimerBG" type="ColorRect" parent="HUD"]
+offset_left = 575.0
+offset_top = 4.0
+offset_right = 705.0
+offset_bottom = 64.0
+color = Color(0.0, 0.0, 0.0, 0.4)
+
+[node name="TimerLabel" type="Label" parent="HUD"]
+offset_left = 575.0
+offset_top = 4.0
+offset_right = 705.0
+offset_bottom = 60.0
+text = "90"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.95, 0.4, 1)
+theme_override_font_sizes/font_size = 42
+
+; Announce label (FIGHT! / winner)
+[node name="AnnounceLabel" type="Label" parent="HUD"]
+visible = false
+offset_left = 0.0
+offset_top = 230.0
+offset_right = 1280.0
+offset_bottom = 300.0
+text = "FIGHT!"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.9, 0.1, 1)
+theme_override_font_sizes/font_size = 60
+
+; Fighter cards container — VSBattle.gd builds cards dynamically here
+[node name="CardsContainer" type="HBoxContainer" parent="HUD"]
+offset_left = 20.0
+offset_top = 8.0
+offset_right = 1260.0
+offset_bottom = 105.0
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="PauseMenu" parent="." instance=ExtResource("2")]

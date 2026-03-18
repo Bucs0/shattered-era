@@ -1,0 +1,216 @@
+[gd_scene load_steps=11 format=3 uid="uid://level_thutmose"]
+
+[ext_resource type="Script" path="res://scripts/managers/LevelThutmose.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/EgyptianSoldier.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/EnemyBase.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BossThutmose.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BossVictor.tscn" id="8"]
+[ext_resource type="Script" path="res://scripts/utilities/CameraController.gd" id="9"]
+
+[node name="LevelThutmose" type="Node2D"]
+script = ExtResource("1")
+egyptian_soldier_scene = ExtResource("5")
+chariot_archer_scene = ExtResource("6")
+boss_thutmose_scene = ExtResource("7")
+boss_victor_scene = ExtResource("8")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+script = ExtResource("9")
+mode = "story"
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+z_index = -10
+
+[node name="DesertGround" type="StaticBody2D" parent="."]
+position = Vector2(640, 660)
+
+[node name="DesertGround/CollisionShape2D" type="CollisionShape2D" parent="DesertGround"]
+shape = RectangleShape2D( size=Vector2(1400, 32) )
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-20, 360)
+
+[node name="WallLeft/CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
+shape = RectangleShape2D( size=Vector2(40, 720) )
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1300, 360)
+
+[node name="WallRight/CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
+shape = RectangleShape2D( size=Vector2(40, 720) )
+
+[node name="StoneLedgeLeft" type="StaticBody2D" parent="."]
+position = Vector2(220, 510)
+
+[node name="StoneLedgeLeft/CollisionShape2D" type="CollisionShape2D" parent="StoneLedgeLeft"]
+shape = RectangleShape2D( size=Vector2(240, 26) )
+
+[node name="StoneLedgeRight" type="StaticBody2D" parent="."]
+position = Vector2(1060, 510)
+
+[node name="StoneLedgeRight/CollisionShape2D" type="CollisionShape2D" parent="StoneLedgeRight"]
+shape = RectangleShape2D( size=Vector2(240, 26) )
+
+[node name="PyramidStep" type="StaticBody2D" parent="."]
+position = Vector2(640, 440)
+
+[node name="PyramidStep/CollisionShape2D" type="CollisionShape2D" parent="PyramidStep"]
+shape = RectangleShape2D( size=Vector2(320, 26) )
+
+[node name="PyramidTop" type="StaticBody2D" parent="."]
+position = Vector2(640, 340)
+
+[node name="PyramidTop/CollisionShape2D" type="CollisionShape2D" parent="PyramidTop"]
+shape = RectangleShape2D( size=Vector2(160, 26) )
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(200, 580)
+
+[node name="EnemyContainer" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="SP1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(900, 580)
+
+[node name="SP2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1020, 580)
+
+[node name="SP3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(780, 580)
+
+[node name="SP4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1100, 580)
+
+[node name="SP5" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1060, 425)
+
+[node name="SP6" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(220, 425)
+
+[node name="BossSpawn" type="Marker2D" parent="."]
+position = Vector2(1000, 580)
+
+[node name="VictorSpawn" type="Marker2D" parent="."]
+position = Vector2(640, 355)
+
+[node name="HUD" parent="." instance=ExtResource("3")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4")]
+
+[node name="DialogueBox" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 12
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -160.0
+
+[node name="DialogueBG" type="ColorRect" parent="DialogueBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.78)
+
+[node name="DialogueLabel" type="Label" parent="DialogueBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 18.0
+offset_right = -30.0
+offset_bottom = -18.0
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+
+[node name="DecisionScreen" type="CanvasLayer" parent="."]
+layer = 15
+visible = false
+
+[node name="DecisionBG" type="ColorRect" parent="DecisionScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+
+[node name="DecisionTitle" type="Label" parent="DecisionScreen"]
+offset_left = 0.0
+offset_top = 220.0
+offset_right = 1280.0
+offset_bottom = 270.0
+text = "Thutmose III kneels before you. What will you do?"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 26
+
+[node name="DecisionButtons" type="HBoxContainer" parent="DecisionScreen"]
+offset_left = 390.0
+offset_top = 310.0
+offset_right = 890.0
+offset_bottom = 375.0
+theme_override_constants/separation = 30
+
+[node name="SpareButton" type="Button" parent="DecisionScreen/DecisionButtons"]
+custom_minimum_size = Vector2(230, 55)
+text = "✦ Recruit Him"
+
+[node name="KillButton" type="Button" parent="DecisionScreen/DecisionButtons"]
+custom_minimum_size = Vector2(230, 55)
+text = "✕ Move On"
+
+[node name="FinalDecisionScreen" type="CanvasLayer" parent="."]
+layer = 16
+visible = false
+
+[node name="FinalDecisionBG" type="ColorRect" parent="FinalDecisionScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.82)
+
+[node name="FinalDecisionTitle" type="Label" parent="FinalDecisionScreen"]
+offset_left = 0.0
+offset_top = 180.0
+offset_right = 1280.0
+offset_bottom = 240.0
+text = "Victor Mortis is at the edge. The Orb is destabilizing."
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.4, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="FinalDecisionSub" type="Label" parent="FinalDecisionScreen"]
+offset_left = 0.0
+offset_top = 250.0
+offset_right = 1280.0
+offset_bottom = 290.0
+text = "What do you do?"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+
+[node name="FinalButtons" type="HBoxContainer" parent="FinalDecisionScreen"]
+offset_left = 340.0
+offset_top = 330.0
+offset_right = 940.0
+offset_bottom = 395.0
+theme_override_constants/separation = 30
+
+[node name="SaveVictor" type="Button" parent="FinalDecisionScreen/FinalButtons"]
+custom_minimum_size = Vector2(270, 55)
+text = "✦ Pull Him Back"
+
+[node name="LetFall" type="Button" parent="FinalDecisionScreen/FinalButtons"]
+custom_minimum_size = Vector2(270, 55)
+text = "✕ Let Him Fall"
+
+[connection signal="pressed" from="DecisionScreen/DecisionButtons/SpareButton" to="." method="_on_decision_spare_thutmose_pressed"]
+[connection signal="pressed" from="DecisionScreen/DecisionButtons/KillButton" to="." method="_on_decision_kill_thutmose_pressed"]
+[connection signal="pressed" from="FinalDecisionScreen/FinalButtons/SaveVictor" to="." method="_on_final_decision_save_victor_pressed"]
+[connection signal="pressed" from="FinalDecisionScreen/FinalButtons/LetFall" to="." method="_on_final_decision_let_fall_pressed"]

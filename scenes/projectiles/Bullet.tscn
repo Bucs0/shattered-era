@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://bullet_scene"]
+
+[ext_resource type="PackedScene" path="res://scenes/projectiles/Projectile.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/utilities/Projectile.gd" id="2"]
+
+[node name="Bullet" instance=ExtResource("1")]
+script = ExtResource("2")
+speed = 750.0
+lifetime = 1.5
+damage = 20
+piercing = false

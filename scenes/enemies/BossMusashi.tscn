@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://boss_musashi"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/BossBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/BossMusashi.gd" id="2"]
+
+[node name="BossMusashi" instance=ExtResource("1")]
+script = ExtResource("2")
+boss_name = "Musashi Miyamoto"
+max_health = 300
+move_speed_p1 = 150.0
+move_speed_p2 = 185.0
+move_speed_p3 = 230.0
+light_damage = 22
+heavy_damage = 40
+special_damage = 60

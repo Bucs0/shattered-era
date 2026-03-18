@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://ronin_scene"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/EnemyBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/RoninSamurai.gd" id="2"]
+
+[node name="RoninSamurai" instance=ExtResource("1")]
+script = ExtResource("2")
+max_health = 50
+move_speed = 105.0
+attack_damage = 16
+attack_cooldown_time = 1.1

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://pirate_scene"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/EnemyBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/Pirate.gd" id="2"]
+
+[node name="Pirate" instance=ExtResource("1")]
+script = ExtResource("2")
+max_health = 45
+move_speed = 85.0
+attack_damage = 12
+attack_cooldown_time = 0.9

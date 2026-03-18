@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3 uid="uid://spear_soldier"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/EnemyBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/SpearSoldier.gd" id="2"]
+
+[node name="SpearSoldier" instance=ExtResource("1")]
+script = ExtResource("2")

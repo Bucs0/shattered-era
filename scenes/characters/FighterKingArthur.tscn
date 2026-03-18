@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://fighter_king_arthur"]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/FighterBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/characters/FighterKingArthur.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/utilities/PlaceholderSprite.gd" id="3"]
+
+[node name="FighterKingArthur" instance=ExtResource("1")]
+script = ExtResource("2")
+character_name = "King Arthur"
+max_health = 260
+move_speed = 200.0
+light_damage = 14
+heavy_damage = 28
+special_damage = 55
+
+[node name="AnimatedSprite2D" parent="." script=ExtResource("3")]
+body_color = Color(1.0, 0.85, 0.1, 1)
+label_text = "King Arthur"

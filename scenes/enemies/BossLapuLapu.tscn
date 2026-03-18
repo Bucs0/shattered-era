@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://boss_lapu_lapu"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/BossBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/BossLapuLapu.gd" id="2"]
+
+[node name="BossLapuLapu" instance=ExtResource("1")]
+script = ExtResource("2")
+boss_name = "Lapu-Lapu"
+max_health = 250
+move_speed_p1 = 130.0
+move_speed_p2 = 165.0
+move_speed_p3 = 200.0
+light_damage = 18
+heavy_damage = 34
+special_damage = 50

@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://fighter_thutmose"]
+
+[ext_resource type="PackedScene" path="res://scenes/characters/FighterBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/characters/FighterThutmose.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/utilities/PlaceholderSprite.gd" id="3"]
+
+[node name="FighterThutmose" instance=ExtResource("1")]
+script = ExtResource("2")
+character_name = "Thutmose III"
+max_health = 230
+move_speed = 210.0
+light_damage = 13
+heavy_damage = 27
+special_damage = 58
+
+[node name="AnimatedSprite2D" parent="." script=ExtResource("3")]
+body_color = Color(0.85, 0.6, 0.1, 1)
+label_text = "Thutmose III"

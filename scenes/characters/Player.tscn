@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 uid="uid://player_scene"]
+
+[ext_resource type="Script" path="res://scripts/characters/Player.gd" id="1"]
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -36)
+shape = CapsuleShape2D( radius=18.0, height=72.0 )
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -36)
+
+[node name="AttackAreaLight" type="Area2D" parent="."]
+position = Vector2(32, -36)
+
+[node name="AttackAreaLight/CollisionShape2D" type="CollisionShape2D" parent="AttackAreaLight"]
+shape = RectangleShape2D( size=Vector2(48, 44) )
+
+[node name="AttackAreaHeavy" type="Area2D" parent="."]
+position = Vector2(50, -36)
+
+[node name="AttackAreaHeavy/CollisionShape2D" type="CollisionShape2D" parent="AttackAreaHeavy"]
+shape = RectangleShape2D( size=Vector2(80, 60) )
+
+[node name="Hurtbox" type="Area2D" parent="."]
+position = Vector2(0, -36)
+
+[node name="Hurtbox/CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = CapsuleShape2D( radius=16.0, height=66.0 )
+
+[node name="CoyoteTimer" type="Timer" parent="."]
+wait_time = 0.15
+one_shot = true
+
+[node name="AttackCooldown" type="Timer" parent="."]
+wait_time = 0.35
+one_shot = true
+
+[node name="HurtTimer" type="Timer" parent="."]
+wait_time = 0.4
+one_shot = true

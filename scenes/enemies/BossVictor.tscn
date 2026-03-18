@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://boss_victor"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/BossBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/BossVictor.gd" id="2"]
+
+[node name="BossVictor" instance=ExtResource("1")]
+script = ExtResource("2")
+boss_name = "Victor Mortis"
+max_health = 400
+phase2_threshold = 0.6
+phase3_threshold = 0.3
+move_speed_p1 = 110.0
+move_speed_p2 = 140.0
+move_speed_p3 = 160.0
+light_damage = 18
+heavy_damage = 35
+special_damage = 70

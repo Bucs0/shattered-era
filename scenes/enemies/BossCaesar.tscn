@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://boss_caesar"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/BossBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/BossCaesar.gd" id="2"]
+
+[node name="BossCaesar" instance=ExtResource("1")]
+script = ExtResource("2")
+boss_name = "Julius Caesar"
+max_health = 320
+move_speed_p1 = 125.0
+move_speed_p2 = 150.0
+move_speed_p3 = 170.0
+light_damage = 20
+heavy_damage = 38
+special_damage = 52

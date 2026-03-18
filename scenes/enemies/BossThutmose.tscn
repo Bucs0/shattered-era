@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://boss_thutmose"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/BossBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/BossThutmose.gd" id="2"]
+
+[node name="BossThutmose" instance=ExtResource("1")]
+script = ExtResource("2")
+boss_name = "Thutmose III"
+max_health = 340
+move_speed_p1 = 130.0
+move_speed_p2 = 155.0
+move_speed_p3 = 180.0
+light_damage = 22
+heavy_damage = 40
+special_damage = 65

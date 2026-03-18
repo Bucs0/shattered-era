@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://arrow_scene"]
+
+[ext_resource type="PackedScene" path="res://scenes/projectiles/Projectile.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/utilities/Projectile.gd" id="2"]
+
+[node name="Arrow" instance=ExtResource("1")]
+script = ExtResource("2")
+speed = 550.0
+lifetime = 2.0
+damage = 15
+piercing = false

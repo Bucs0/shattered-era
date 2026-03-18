@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://boss_blackbeard"]
+
+[ext_resource type="PackedScene" path="res://scenes/enemies/BossBase.tscn" id="1"]
+[ext_resource type="Script" path="res://scripts/enemies/BossBlackbeard.gd" id="2"]
+
+[node name="BossBlackbeard" instance=ExtResource("1")]
+script = ExtResource("2")
+boss_name = "Blackbeard"
+max_health = 280
+move_speed_p1 = 120.0
+move_speed_p2 = 145.0
+move_speed_p3 = 175.0
+light_damage = 20
+heavy_damage = 36
+special_damage = 55

@@ -1,0 +1,166 @@
+[gd_scene load_steps=10 format=3 uid="uid://level_lapu_lapu"]
+
+[ext_resource type="Script" path="res://scripts/managers/LevelLapuLapu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/SpearSoldier.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/ShieldSoldier.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/BossLapuLapu.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/utilities/CameraController.gd" id="8"]
+
+[node name="LevelLapuLapu" type="Node2D"]
+script = ExtResource("1")
+spear_soldier_scene = ExtResource("5")
+shield_soldier_scene = ExtResource("6")
+boss_lapu_lapu_scene = ExtResource("7")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+script = ExtResource("8")
+mode = "story"
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+z_index = -10
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(640, 680)
+
+[node name="Ground/CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = WorldBoundaryShape2D()
+
+[node name="PlatformMain" type="StaticBody2D" parent="."]
+position = Vector2(640, 660)
+
+[node name="PlatformMain/CollisionShape2D" type="CollisionShape2D" parent="PlatformMain"]
+shape = RectangleShape2D( size=Vector2(1400, 32) )
+
+[node name="PlatformMain/Sprite2D" type="Sprite2D" parent="PlatformMain"]
+
+[node name="PlatformLeft" type="StaticBody2D" parent="."]
+position = Vector2(220, 520)
+
+[node name="PlatformLeft/CollisionShape2D" type="CollisionShape2D" parent="PlatformLeft"]
+shape = RectangleShape2D( size=Vector2(280, 24) )
+
+[node name="PlatformRight" type="StaticBody2D" parent="."]
+position = Vector2(1060, 520)
+
+[node name="PlatformRight/CollisionShape2D" type="CollisionShape2D" parent="PlatformRight"]
+shape = RectangleShape2D( size=Vector2(280, 24) )
+
+[node name="PlatformMid" type="StaticBody2D" parent="."]
+position = Vector2(640, 430)
+
+[node name="PlatformMid/CollisionShape2D" type="CollisionShape2D" parent="PlatformMid"]
+shape = RectangleShape2D( size=Vector2(240, 24) )
+
+[node name="WallLeft" type="StaticBody2D" parent="."]
+position = Vector2(-20, 360)
+
+[node name="WallLeft/CollisionShape2D" type="CollisionShape2D" parent="WallLeft"]
+shape = RectangleShape2D( size=Vector2(40, 720) )
+
+[node name="WallRight" type="StaticBody2D" parent="."]
+position = Vector2(1300, 360)
+
+[node name="WallRight/CollisionShape2D" type="CollisionShape2D" parent="WallRight"]
+shape = RectangleShape2D( size=Vector2(40, 720) )
+
+[node name="Player" parent="." instance=ExtResource("2")]
+position = Vector2(200, 580)
+player_index = 1
+
+[node name="EnemyContainer" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="SP1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(900, 580)
+
+[node name="SP2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1050, 580)
+
+[node name="SP3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(800, 580)
+
+[node name="SP4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1100, 440)
+
+[node name="BossSpawn" type="Marker2D" parent="."]
+position = Vector2(1000, 580)
+
+[node name="HUD" parent="." instance=ExtResource("3")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("4")]
+
+[node name="DialogueBox" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 12
+anchor_left = 0.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -160.0
+
+[node name="DialogueBG" type="ColorRect" parent="DialogueBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.78)
+
+[node name="DialogueLabel" type="Label" parent="DialogueBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 18.0
+offset_right = -30.0
+offset_bottom = -18.0
+text = ""
+horizontal_alignment = 0
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 16
+
+[node name="DecisionScreen" type="CanvasLayer" parent="."]
+layer = 15
+visible = false
+
+[node name="DecisionBG" type="ColorRect" parent="DecisionScreen"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.7)
+
+[node name="DecisionTitle" type="Label" parent="DecisionScreen"]
+offset_left = 0.0
+offset_top = 220.0
+offset_right = 1280.0
+offset_bottom = 270.0
+text = "What will you do?"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 28
+
+[node name="DecisionButtons" type="HBoxContainer" parent="DecisionScreen"]
+offset_left = 390.0
+offset_top = 310.0
+offset_right = 890.0
+offset_bottom = 375.0
+theme_override_constants/separation = 30
+
+[node name="SpareButton" type="Button" parent="DecisionScreen/DecisionButtons"]
+custom_minimum_size = Vector2(230, 55)
+text = "✦ Spare Him"
+
+[node name="KillButton" type="Button" parent="DecisionScreen/DecisionButtons"]
+custom_minimum_size = Vector2(230, 55)
+text = "✕ Kill Lapu-Lapu"
+
+[connection signal="pressed" from="DecisionScreen/DecisionButtons/SpareButton" to="." method="_on_decision_spare_pressed"]
+[connection signal="pressed" from="DecisionScreen/DecisionButtons/KillButton" to="." method="_on_decision_kill_pressed"]
